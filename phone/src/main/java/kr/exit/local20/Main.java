@@ -30,7 +30,7 @@ public final class Main extends PhoneDesign {
         LinearLayout page = column();
         page.setFocusableInTouchMode(true);
         page.requestFocus();
-        add(page, text("탈출", 34, WHITE, true), 0);
+        add(page, text("탈출콜", 34, WHITE, true), 0);
         add(page, text("워치에서 누르면 20초 뒤에 모의 전화가 와요.", 15, MUTED, false), 2);
         headline = text("", 19, MINT, true);
         headline.setTag("status");
@@ -124,7 +124,7 @@ public final class Main extends PhoneDesign {
         try {
             startActivity(new Intent(action, Uri.parse("package:" + getPackageName())));
         } catch (ActivityNotFoundException | SecurityException e) {
-            toast("설정의 특별한 앱 접근에서 탈출을 선택해 주세요.");
+            toast("설정의 특별한 앱 접근에서 탈출콜을 선택해 주세요.");
         }
     }
 
