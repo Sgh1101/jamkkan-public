@@ -38,7 +38,7 @@ final class Connected extends ViewGroup {
     Connected(Incoming host,String name,String number,String elapsed,boolean speaker,boolean muted,Button hangup) {
         super(host); this.host=host; setTag("connected"); setLayoutDirection(LAYOUT_DIRECTION_LTR);
         header=host.row(); header.setBaselineAligned(false); header.setGravity(Gravity.CENTER);
-        TextView chip=label("잠깐",10,true); chip.setTextColor(0xff15141a);
+        TextView chip=label("탈출",10,true); chip.setTextColor(0xff15141a);
         chip.setPadding(d(2),0,d(2),0); chip.setBackground(host.shape(INK,2)); header.addView(chip);
         header.addView(label(" 모의 통화 ",16,true)); timer=label(elapsed,16,false); timer.setTag("timer"); header.addView(timer);
         addView(header);

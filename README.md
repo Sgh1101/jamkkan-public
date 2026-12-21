@@ -1,8 +1,8 @@
-# 잠깐 5.3 · 공개 배포판
+# 탈출 5.3.1 · 공개 배포판
 
-![잠깐](assets/jamkkan-logo.svg)
+![탈출](assets/talchul-logo.svg)
 
-잠깐은 Android와 Wear OS에서 **모의 전화 화면**을 예약하고 실행해 보는 작은 개인 프로젝트입니다. 실제 전화나 문자 발송, 통화 녹음, 연락처 조회를 수행하지 않습니다. 긴급 연락이나 실제 통화의 대체 수단이 아닙니다.
+탈출은 Android와 Wear OS에서 **모의 전화 화면**을 예약하고 실행해 보는 작은 개인 프로젝트입니다. 실제 전화나 문자 발송, 통화 녹음, 연락처 조회를 수행하지 않습니다. 긴급 연락이나 실제 통화의 대체 수단이 아닙니다.
 
 ## 화면 예시 (자동 렌더)
 
@@ -10,7 +10,7 @@
 
 ## 다운로드 (공개 베타)
 
-[**폰 APK 다운로드**](https://github.com/Sgh1101/jamkkan-public/releases/download/v5.3/jamkkan-5.3-phone.apk) · [**워치 APK 다운로드**](https://github.com/Sgh1101/jamkkan-public/releases/download/v5.3/jamkkan-5.3-wear.apk) · [릴리스 및 체크섬](https://github.com/Sgh1101/jamkkan-public/releases/tag/v5.3)
+[**폰 APK 다운로드**](https://github.com/Sgh1101/jamkkan-public/releases/download/v5.3.1/talchul-5.3.1-phone.apk) · [**워치 APK 다운로드**](https://github.com/Sgh1101/jamkkan-public/releases/download/v5.3.1/talchul-5.3.1-wear.apk) · [릴리스 및 체크섬](https://github.com/Sgh1101/jamkkan-public/releases/tag/v5.3.1)
 
 ## 설치
 
@@ -34,7 +34,7 @@
 
 ## 공개판 변경 사항
 
-- 민트색 일시정지 기호와 말풍선을 결합한 자체 로고.
+- 수화기와 민트색 수신 신호를 조합한 자체 전화 로고.
 - 수신·통화 화면 상단에 모의 전화임을 명시.
 - 앱 ID `kr.exit.local20.community`로 기존 개인판과 분리.
 - 폰과 워치 APK는 동일한 별도 배포 서명으로 설치 가능한 형태로 제공.

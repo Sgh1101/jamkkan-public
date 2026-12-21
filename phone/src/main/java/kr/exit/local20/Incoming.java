@@ -124,7 +124,7 @@ public final class Incoming extends PhoneDesign {
         page.setBackground(new GradientDrawable(GradientDrawable.Orientation.TL_BR,
                 new int[]{0xff31575e, 0xff202e42, CALL_INK}));
 
-        TextView simulation = center("잠깐  ·  모의 전화", 13, WHITE, true);
+        TextView simulation = center("탈출  ·  모의 전화", 13, WHITE, true);
         simulation.setTag("simulation");
         simulation.setPadding(dp(12), dp(5), dp(12), dp(5));
         simulation.setBackground(surface(0xff233c46, 0xff547780, 22, 1));

@@ -27,7 +27,7 @@ public class Watch extends Screen {
     private EditText editorName, editorNumber;
     private int serial, pageId;
     private boolean pending;
-    private String message="잠깐";
+    private String message="탈출";
     private int messageColor=WHITE;
 
     private SharedPreferences store() { return getSharedPreferences("watch_caller", MODE_PRIVATE); }
