@@ -6,8 +6,8 @@ android {
         applicationId 'kr.exit.local20'
         minSdk 30
         targetSdk 35
-        versionCode project.name == 'wear' ? 16 : 15
-        versionName '5.3.1'
+        versionCode project.name == 'wear' ? 18 : 17
+        versionName '5.3.2'
     }
 
     buildTypes {

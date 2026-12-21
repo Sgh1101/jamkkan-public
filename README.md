@@ -1,4 +1,4 @@
-# 탈출콜 5.3.1 · 공개 배포판
+# 탈출콜 5.3.2 · 공개 배포판
 
 ![탈출콜](assets/talchul-logo.svg)
 
@@ -10,7 +10,7 @@
 
 ## 다운로드 (공개 베타)
 
-[**폰 APK 다운로드**](https://github.com/Sgh1101/jamkkan-public/releases/download/v5.3.1/talchul-5.3.1-phone.apk) · [**워치 APK 다운로드**](https://github.com/Sgh1101/jamkkan-public/releases/download/v5.3.1/talchul-5.3.1-wear.apk) · [릴리스 및 체크섬](https://github.com/Sgh1101/jamkkan-public/releases/tag/v5.3.1)
+[**폰 APK 다운로드**](https://github.com/Sgh1101/jamkkan-public/releases/download/v5.3.2/talchul-5.3.2-phone.apk) · [**워치 APK 다운로드**](https://github.com/Sgh1101/jamkkan-public/releases/download/v5.3.2/talchul-5.3.2-wear.apk) · [릴리스 및 체크섬](https://github.com/Sgh1101/jamkkan-public/releases/tag/v5.3.2)
 
 ## 설치
 
