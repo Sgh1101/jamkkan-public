@@ -1,0 +1,39 @@
+android {
+    namespace 'kr.exit.local20'
+    compileSdk 36
+
+    defaultConfig {
+        applicationId 'kr.exit.local20'
+        minSdk 30
+        targetSdk 35
+        versionCode project.name == 'wear' ? 14 : 13
+        versionName '5.3'
+    }
+
+    buildTypes {
+        release {
+            // Separate public distribution from the original v4 and private preview builds.
+            applicationIdSuffix '.community'
+        }
+        debug {
+            // Install alongside v4 and the earlier 5.x betas. Both halves of the pair must use the same ID and key.
+            applicationIdSuffix '.preview52'
+            versionNameSuffix '-preview'
+        }
+    }
+
+    sourceSets.main.java.srcDir rootProject.file('common/src/main/java')
+    sourceSets.main.res.srcDir rootProject.file('common/src/main/res')
+    sourceSets.debug.res.srcDir rootProject.file('common/src/debug/res')
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+    testOptions.unitTests.includeAndroidResources = true
+}
+
+dependencies {
+    implementation 'com.google.android.gms:play-services-wearable:19.0.0'
+    testImplementation 'junit:junit:4.13.2'
+    testImplementation 'org.robolectric:robolectric:4.14.1'
+}

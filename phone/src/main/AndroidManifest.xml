@@ -1,0 +1,27 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <uses-permission android:name="android.permission.VIBRATE" />
+    <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
+    <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" />
+    <application android:label="@string/app_name" android:icon="@drawable/mark"
+        android:allowBackup="false" android:fullBackupContent="@xml/backup_rules"
+        android:dataExtractionRules="@xml/extraction_rules"
+        android:theme="@style/Jamkkan">
+        <activity android:name=".Main" android:exported="true" android:windowSoftInputMode="adjustResize">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+        <activity android:name=".Incoming" android:exported="false"
+            android:taskAffinity="${applicationId}.ring" android:excludeFromRecents="true"
+            android:showWhenLocked="true" android:turnScreenOn="true" />
+        <receiver android:name=".Alarm" android:exported="false" />
+        <!-- Required by Google Play services for Wear OS onRequest callbacks; not an activity or a general command receiver. -->
+        <service android:name=".Link" android:exported="true">
+            <intent-filter>
+                <action android:name="com.google.android.gms.wearable.REQUEST_RECEIVED" />
+                <data android:scheme="wear" android:host="*" android:path="/local20" />
+            </intent-filter>
+        </service>
+    </application>
+</manifest>

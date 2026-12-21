@@ -1,0 +1,10 @@
+<resources>
+    <style name="Jamkkan" parent="android:style/Theme.Material.NoActionBar">
+        <item name="android:windowBackground">#101B20</item>
+        <item name="android:fontFamily">sans-serif</item>
+        <item name="android:colorAccent">#70E7BF</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowLightNavigationBar">false</item>
+    </style>
+    <string name="app_name">잠깐</string>
+</resources>

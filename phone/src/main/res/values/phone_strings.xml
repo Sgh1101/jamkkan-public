@@ -1,0 +1,4 @@
+<resources>
+    <string name="permission_granted">%1$s · 허용됨</string>
+    <string name="permission_open_settings">%1$s · 설정 열기</string>
+</resources>
