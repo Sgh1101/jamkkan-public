@@ -8,6 +8,10 @@
 
 <img alt="모의 수신 화면" src="assets/ringing-preview.png" width="240"> <img alt="모의 통화 화면" src="assets/connected-preview.png" width="240">
 
+## 다운로드 (공개 베타)
+
+[**폰 APK 다운로드**](https://github.com/Sgh1101/jamkkan-public/releases/download/v5.3/jamkkan-5.3-phone.apk) · [**워치 APK 다운로드**](https://github.com/Sgh1101/jamkkan-public/releases/download/v5.3/jamkkan-5.3-wear.apk) · [릴리스 및 체크섬](https://github.com/Sgh1101/jamkkan-public/releases/tag/v5.3)
+
 ## 설치
 
 - **Android 11 이상**: 릴리스의 폰용 APK 설치 후 앱을 실행하고 미리보기를 확인하세요.
