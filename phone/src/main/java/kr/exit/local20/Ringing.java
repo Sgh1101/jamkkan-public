@@ -44,7 +44,7 @@ final class Ringing extends ViewGroup {
 
         status = host.row();
         status.setBaselineAligned(false);
-        TextView chip = title("탈출", 11, true);
+        TextView chip = title("탈출콜", 11, true);
         chip.setTextColor(0xff101018);
         chip.setBackground(host.shape(Color.WHITE, 2));
         chip.setPadding(dp(2), 0, dp(2), 0);
@@ -52,7 +52,7 @@ final class Ringing extends ViewGroup {
         TextView phase = title("  모의 수신전화", 16, true);
         phase.setTag("phase");
         status.addView(phase);
-        status.setContentDescription("탈출 · 모의 수신전화");
+        status.setContentDescription("탈출콜 · 모의 수신전화");
         status.setImportantForAccessibility(IMPORTANT_FOR_ACCESSIBILITY_YES);
         addView(status);
 
@@ -114,7 +114,7 @@ final class Ringing extends ViewGroup {
                 null, host.shape(Color.WHITE, 20)));
         addView(message);
 
-        hint = title("탈출 · 모의 전화", 10, false);
+        hint = title("탈출콜 · 모의 전화", 10, false);
         hint.setTag("simulation");
         hint.setMaxLines(1);
         hint.setEllipsize(TextUtils.TruncateAt.END);
