@@ -1,4 +1,4 @@
-# 탈출콜 5.3.2 · 공개 배포판
+# 탈출콜 5.3.3 · 공개 배포판
 
 ![탈출콜](assets/talchul-logo.svg)
 
@@ -10,7 +10,7 @@
 
 ## 다운로드 (공개 베타)
 
-[**폰 APK 다운로드**](https://github.com/Sgh1101/jamkkan-public/releases/download/v5.3.2/talchul-5.3.2-phone.apk) · [**워치 APK 다운로드**](https://github.com/Sgh1101/jamkkan-public/releases/download/v5.3.2/talchul-5.3.2-wear.apk) · [릴리스 및 체크섬](https://github.com/Sgh1101/jamkkan-public/releases/tag/v5.3.2)
+[**폰 APK 다운로드**](https://github.com/Sgh1101/jamkkan-public/releases/download/v5.3.3/talchul-5.3.3-phone.apk) · [**워치 APK 다운로드**](https://github.com/Sgh1101/jamkkan-public/releases/download/v5.3.3/talchul-5.3.3-wear.apk) · [릴리스 및 체크섬](https://github.com/Sgh1101/jamkkan-public/releases/tag/v5.3.3)
 
 ## 설치
 
@@ -34,6 +34,7 @@
 
 ## 공개판 변경 사항
 
+- 5.3.3: 워치 시각이 폰보다 2초 넘게 빠르면 예약이 "시간 설정 확인"으로 거절되던 문제 수정 (이제 60초까지 허용).
 - 수화기와 민트색 수신 신호를 조합한 자체 전화 로고.
 - 수신·통화 화면 상단에 모의 전화임을 명시.
 - 앱 ID `kr.exit.local20.community`로 기존 개인판과 분리.

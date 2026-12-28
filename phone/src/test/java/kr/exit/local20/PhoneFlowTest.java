@@ -379,9 +379,18 @@ public class PhoneFlowTest {
         }
         assertThrows(IllegalArgumentException.class, () -> Protocol.decode("/other", Protocol.encode(1)));
         assertEquals(Protocol.CLOCK_ERROR, Alarm.arm(app, System.currentTimeMillis() - 20_000));
-        assertEquals(Protocol.CLOCK_ERROR, Alarm.arm(app, System.currentTimeMillis() + 3000));
+        assertEquals(Protocol.CLOCK_ERROR, Alarm.arm(app, System.currentTimeMillis() + 70_000));
         assertEquals(Protocol.CLOCK_ERROR, Alarm.arm(app, Long.MAX_VALUE));
         assertTrue(alarms.getScheduledAlarms().isEmpty());
+    }
+
+    @Test public void watchClockAheadStillArmsForTwentySeconds() {
+        grant();
+        for (long ahead : new long[]{1_500, 3_230, 30_000}) {
+            assertEquals(Protocol.OK, Alarm.arm(app, System.currentTimeMillis() + ahead));
+            assertTrue(Alarm.remaining(app) > 19_900 && Alarm.remaining(app) <= 20_000);
+        }
+        assertEquals(1, alarms.getScheduledAlarms().size());
     }
 
     @Test public void tapDelayAccountedForAndCancellationWorksWithoutPermissions() {

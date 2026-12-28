@@ -14,6 +14,8 @@ final class Protocol {
     static final String CLOCK_ERROR = "시간 설정 확인";
     static final String BUSY = "통화 중 · 폰에서 먼저 종료해 주세요";
     static final int INTERVAL_MS = 20_000;
+    /** Watch and phone clocks drift by seconds, so a tap may look like it comes from the near future. */
+    static final int MAX_CLOCK_AHEAD_MS = 60_000;
     static final int RING_MS = 35_000;
     private static final String PREFIX = "C1\n";
 
@@ -69,6 +71,6 @@ final class Protocol {
     static long remaining(long at, long now) {
         if (at <= 0 || now < 0) return -1;
         long age = now - at;
-        return age < -2_000 || age >= INTERVAL_MS ? -1 : INTERVAL_MS - age;
+        return age < -MAX_CLOCK_AHEAD_MS || age >= INTERVAL_MS ? -1 : INTERVAL_MS - Math.max(0, age);
     }
 }
