@@ -2,11 +2,13 @@ package kr.exit.local20;
 
 import android.content.Context;
 import android.content.res.ColorStateList;
+import android.graphics.Canvas;
 import android.graphics.Typeface;
 import android.graphics.drawable.Drawable;
 import android.graphics.drawable.GradientDrawable;
 import android.graphics.drawable.RippleDrawable;
 import android.graphics.drawable.StateListDrawable;
+import android.text.Layout;
 import android.view.Gravity;
 import android.view.View;
 import android.widget.Button;
@@ -37,12 +39,30 @@ abstract class PhoneDesign extends Screen {
     }
 
     static class Action extends Button {
+        /** Keep icon and label side by side in the middle instead of pinning the icon to the edge. */
+        boolean packed;
         Action(Context context) { super(context, null, 0); }
+
+        @Override protected void onDraw(Canvas canvas) {
+            Layout lines = getLayout();
+            if (packed && lines != null && getCompoundDrawablesRelative()[0] != null) {
+                float widest = 0;
+                for (int i = 0; i < lines.getLineCount(); i++) widest = Math.max(widest, lines.getLineWidth(i));
+                float spare = getWidth() - getCompoundPaddingStart() - getCompoundPaddingEnd() - widest;
+                if (spare > 0) canvas.translate(getLayoutDirection() == LAYOUT_DIRECTION_RTL ? -spare / 2 : spare / 2, 0);
+            }
+            super.onDraw(canvas);
+        }
     }
 
     Button action(String label, String tag, Tone tone, @DrawableRes int icon,
                   boolean stacked, View.OnClickListener click) {
-        return configure(new Action(this), label, tag, tone, icon, stacked, click);
+        Action button = configure(new Action(this), label, tag, tone, icon, stacked, click);
+        if (!stacked && icon != 0) {
+            button.packed = true;
+            button.setGravity(Gravity.CENTER_VERTICAL | Gravity.START);
+        }
+        return button;
     }
 
     <T extends Button> T configure(T button, String label, String tag, Tone tone,

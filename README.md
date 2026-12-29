@@ -1,4 +1,4 @@
-# 탈출콜 5.3.3 · 공개 배포판
+# 탈출콜 5.4.0 · 공개 배포판
 
 ![탈출콜](assets/talchul-logo.svg)
 
@@ -6,11 +6,11 @@
 
 ## 화면 예시 (자동 렌더)
 
-<img alt="모의 수신 화면" src="assets/ringing-preview.png" width="240"> <img alt="모의 통화 화면" src="assets/connected-preview.png" width="240">
+<img alt="첫 화면" src="assets/home-preview.png" width="240"> <img alt="모의 수신 화면" src="assets/ringing-preview.png" width="240"> <img alt="모의 통화 화면" src="assets/connected-preview.png" width="240">
 
 ## 다운로드 (공개 베타)
 
-[**폰 APK 다운로드**](https://github.com/Sgh1101/jamkkan-public/releases/download/v5.3.3/talchul-5.3.3-phone.apk) · [**워치 APK 다운로드**](https://github.com/Sgh1101/jamkkan-public/releases/download/v5.3.3/talchul-5.3.3-wear.apk) · [릴리스 및 체크섬](https://github.com/Sgh1101/jamkkan-public/releases/tag/v5.3.3)
+[**폰 APK 다운로드**](https://github.com/Sgh1101/jamkkan-public/releases/download/v5.4.0/talchul-5.4.0-phone.apk) · [**워치 APK 다운로드**](https://github.com/Sgh1101/jamkkan-public/releases/download/v5.4.0/talchul-5.4.0-wear.apk) · [릴리스 및 체크섬](https://github.com/Sgh1101/jamkkan-public/releases/tag/v5.4.0)
 
 ## 설치
 
@@ -22,7 +22,7 @@
 ## 사용
 
 1. 표시 이름과 선택 사항인 번호를 직접 입력합니다. 예시는 실제 사람의 정보를 사용하지 마세요.
-2. 미리보기 또는 20초 뒤 예약을 선택합니다. 워치에서도 예약·취소 및 표시 상대 선택이 가능합니다.
+2. 지금 바로 울려 보거나 20초 · 1분 · 5분 뒤 예약을 선택합니다. 워치에서도 예약·취소 및 표시 상대 선택이 가능합니다.
 3. 모의 전화를 받으면 화면에 시간이 흐르며, 종료 버튼을 눌러 끝냅니다. 연결된 것처럼 보이는 버튼은 실제 통신 기능이 아닙니다.
 
 ## 개인정보 및 권한
@@ -34,8 +34,9 @@
 
 ## 공개판 변경 사항
 
+- 5.4.0: 폰·워치 첫 화면을 새로 디자인 (언제 누구한테 전화가 오는지 문장으로 보여 주고, 폰은 밝은·어두운 테마 지원). 예약하면 두 곳 모두 남은 시간이 보이고, 워치는 결과를 진동으로 알려 줌. 폰에서 20초·1분·5분과 자주 쓰는 상대를 바로 고르고, 알림창 버튼으로도 예약. 앱 아이콘 교체.
 - 5.3.3: 워치 시각이 폰보다 2초 넘게 빠르면 예약이 "시간 설정 확인"으로 거절되던 문제 수정 (이제 60초까지 허용).
-- 수화기와 민트색 수신 신호를 조합한 자체 전화 로고.
+- 수화기와 나가는 화살표를 조합한 자체 로고.
 - 수신·통화 화면 상단에 모의 전화임을 명시.
 - 앱 ID `kr.exit.local20.community`로 기존 개인판과 분리.
 - 폰과 워치 APK는 동일한 별도 배포 서명으로 설치 가능한 형태로 제공.

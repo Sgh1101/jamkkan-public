@@ -1,11 +1,16 @@
 package kr.exit.local20;
 
+import android.animation.Animator;
+import android.animation.ObjectAnimator;
+import android.animation.PropertyValuesHolder;
+import android.animation.StateListAnimator;
 import android.app.Activity;
 import android.content.res.ColorStateList;
 import android.graphics.Insets;
 import android.graphics.Typeface;
 import android.graphics.drawable.GradientDrawable;
 import android.graphics.drawable.RippleDrawable;
+import android.graphics.drawable.StateListDrawable;
 import android.os.Bundle;
 import android.view.Gravity;
 import android.view.View;
@@ -17,9 +22,8 @@ import android.widget.TextView;
 import android.widget.Toast;
 
 abstract class Screen extends Activity {
-    static final int BG = 0xff101b20, CARD = 0xff1b2c32, CONTROL = 0xff2a4046;
-    static final int WHITE = 0xfff6fbf9, MUTED = 0xffb4c9ca, MINT = 0xff70e7bf;
-    static final int WARM = 0xffffd89b, CORAL = 0xffff7174;
+    static final int BG = 0xff101b20, WHITE = 0xfff6fbf9;
+    static final int BLUE = 0xff3182f6;
     static final int FULL = -1, WRAP = -2;
 
     @Override protected void onCreate(Bundle state) {
@@ -36,6 +40,36 @@ abstract class Screen extends Activity {
         bg.setCornerRadius(dp(radius));
         bg.setColor(color);
         return bg;
+    }
+
+    /** Shrinks a little while held, and shows a ring for keyboard focus. */
+    void pressable(View v, int color, int radius) {
+        v.setBackground(new RippleDrawable(ColorStateList.valueOf(0x1f808890), shape(color, radius), shape(0xffffffff, radius)));
+        StateListDrawable focus = new StateListDrawable();
+        GradientDrawable ring = shape(0, radius);
+        ring.setStroke(dp(2), 0xff90c2ff);
+        focus.addState(new int[] {android.R.attr.state_focused}, ring);
+        v.setForeground(focus);
+        v.setDefaultFocusHighlightEnabled(false);
+        StateListAnimator press = new StateListAnimator();
+        press.addState(new int[] {android.R.attr.state_pressed}, scale(.97f));
+        press.addState(new int[] {}, scale(1));
+        v.setStateListAnimator(press);
+    }
+
+    private static Animator scale(float to) {
+        return ObjectAnimator.ofPropertyValuesHolder((Object) null, PropertyValuesHolder.ofFloat(View.SCALE_X, to),
+                PropertyValuesHolder.ofFloat(View.SCALE_Y, to)).setDuration(120);
+    }
+
+    void label(Button b, String label, String tag, int size, int color, boolean bold, View.OnClickListener click) {
+        b.setTag(tag);
+        b.setText(label);
+        b.setAllCaps(false);
+        b.setTextSize(size);
+        b.setTextColor(color);
+        b.setTypeface(bold ? Typeface.DEFAULT_BOLD : Typeface.DEFAULT);
+        b.setOnClickListener(click);
     }
 
     LinearLayout column() {
@@ -56,6 +90,13 @@ abstract class Screen extends Activity {
         host.addView(v, p);
     }
 
+    void centered(LinearLayout host, View v, int width, int height, int gap) {
+        LinearLayout.LayoutParams p = new LinearLayout.LayoutParams(width, height);
+        p.gravity = Gravity.CENTER_HORIZONTAL;
+        p.topMargin = dp(gap);
+        host.addView(v, p);
+    }
+
     void share(LinearLayout host, View v, int gap) {
         LinearLayout.LayoutParams p = new LinearLayout.LayoutParams(0, WRAP, 1);
         p.setMarginStart(dp(gap));
@@ -72,28 +113,7 @@ abstract class Screen extends Activity {
         return v;
     }
 
-    void tint(View v, int color) {
-        v.setBackground(new RippleDrawable(ColorStateList.valueOf(0x35ffffff), shape(color, 32), null));
-        if (v instanceof TextView)
-            ((TextView) v).setTextColor(color == MINT || color == WARM ? BG : WHITE);
-    }
-
-    Button button(String title, String tag, int color, View.OnClickListener click) {
-        Button button = new Button(this, null, 0);
-        button.setGravity(Gravity.CENTER);
-        button.setAllCaps(false);
-        button.setText(title);
-        button.setTag(tag);
-        button.setMinHeight(dp(52));
-        button.setPadding(dp(8), dp(6), dp(8), dp(6));
-        button.setTextSize(15);
-        button.setTypeface(Typeface.DEFAULT_BOLD);
-        tint(button, color);
-        button.setOnClickListener(click);
-        return button;
-    }
-
-    void showScrollable(LinearLayout content, int sides, int top, int bottom) {
+    ScrollView showScrollable(LinearLayout content, int sides, int top, int bottom) {
         ScrollView root = new ScrollView(this);
         root.setFillViewport(true);
         root.setVerticalScrollBarEnabled(false);
@@ -106,6 +126,7 @@ abstract class Screen extends Activity {
         content.setPadding(dp(sides), dp(top), dp(sides), dp(bottom));
         root.addView(content, FULL, WRAP);
         setContentView(root);
+        return root;
     }
 
     void toast(String message) {
