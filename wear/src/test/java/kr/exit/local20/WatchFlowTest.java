@@ -91,6 +91,30 @@ public class WatchFlowTest {
         find(watch,"cancel").performClick(); assertEquals(0,watch.decoded.at); assertNull(watch.decoded.name);
     }
 
+    @Test public void acceptedRequestCountsDownThenReturnsToIdle() {
+        Loopback watch = Robolectric.buildActivity(Loopback.class).setup().get();
+        find(watch,"schedule").performClick();
+        watch.reply.accept(Protocol.OK);
+        assertTrue(((TextView)find(watch,"clock")).getText().toString().equals("20초"));
+        shadowOf(Looper.getMainLooper()).idleFor(Duration.ofMillis(5200));
+        assertTrue(((TextView)find(watch,"clock")).getText().toString().equals("15초"));
+        Loopback reopened = Robolectric.buildActivity(Loopback.class).setup().get();
+        assertTrue(((TextView)find(reopened,"clock")).getText().toString().equals("15초"));
+        shadowOf(Looper.getMainLooper()).idleFor(Duration.ofSeconds(16));
+        assertTrue(((TextView)find(watch,"clock")).getText().toString().equals("20초 뒤"));
+        assertEquals("탈출콜",((TextView)find(watch,"status")).getText().toString());
+    }
+
+    @Test public void cancelAndRejectionNeverShowCountdown() {
+        Loopback watch = Robolectric.buildActivity(Loopback.class).setup().get();
+        find(watch,"schedule").performClick(); watch.reply.accept("폰 권한 확인");
+        assertTrue(((TextView)find(watch,"clock")).getText().toString().equals("20초 뒤"));
+        find(watch,"schedule").performClick(); watch.reply.accept(Protocol.OK);
+        find(watch,"cancel").performClick(); watch.reply.accept(Protocol.CANCELLED);
+        assertTrue(((TextView)find(watch,"clock")).getText().toString().equals("20초 뒤"));
+        assertEquals(Protocol.CANCELLED,((TextView)find(watch,"status")).getText().toString());
+    }
+
     @Test public void timeoutIsNotSuccessAndLateReplyDoesNotOverrideCancel() {
         Loopback watch = Robolectric.buildActivity(Loopback.class).setup().get();
         View screen = watch.getWindow().getDecorView();
@@ -99,6 +123,7 @@ public class WatchFlowTest {
         Consumer<String> old = watch.reply;
         shadowOf(Looper.getMainLooper()).idleFor(Duration.ofSeconds(8));
         assertTrue(status.getText().toString().contains("미확인"));
+        assertEquals("may be booked, so cancelling stays possible", View.VISIBLE, screen.findViewWithTag("cancel").getVisibility());
         screen.findViewWithTag("cancel").performClick();
         watch.reply.accept(Protocol.CANCELLED);
         old.accept(Protocol.OK);

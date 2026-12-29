@@ -16,7 +16,8 @@ import java.util.UUID;
 public final class Alarm extends BroadcastReceiver {
     private static final String KEY = "scheduledId";
     private static final String CALLER = "scheduledCaller", NUMBER = "scheduledNumber";
-    private static final String DUE = "dueElapsedMs";
+    private static final String DUE = "dueElapsedMs", TOTAL = "scheduledDelayMs";
+    static final int[] DELAYS_MS = {Protocol.INTERVAL_MS, 60_000, 300_000};
     private static final long LATE_LIMIT_MS = 10_000;
 
     static SharedPreferences prefs(Context c) {
@@ -29,8 +30,21 @@ public final class Alarm extends BroadcastReceiver {
 
     static long remaining(Context c) {
         long left = prefs(c).getLong(DUE, 0) - SystemClock.elapsedRealtime();
-        return left > 0 && left <= Protocol.INTERVAL_MS + 2000 ? left : 0;
+        return left > 0 && left <= total(c) + 2000 ? left : 0;
     }
+
+    static long total(Context c) { return prefs(c).getLong(TOTAL, Protocol.INTERVAL_MS); }
+
+    static String bookedName(Context c) { return prefs(c).getString(CALLER, Main.DEFAULT_NAME); }
+
+    /** Delay chosen on the phone. Only known values, so a damaged preference cannot book a strange time. */
+    static int chosenDelay(Context c) {
+        int saved = prefs(c).getInt("delayMs", Protocol.INTERVAL_MS);
+        for (int known : DELAYS_MS) if (known == saved) return saved;
+        return Protocol.INTERVAL_MS;
+    }
+
+    static String delayLabel(int millis) { return millis < 60_000 ? millis / 1000 + "초" : millis / 60_000 + "분"; }
 
     private static PendingIntent operation(Context c, String id, int flags) {
         Intent alarm = new Intent(c, Alarm.class).setAction(id);
@@ -38,7 +52,7 @@ public final class Alarm extends BroadcastReceiver {
     }
 
     private static void clear(Context c) {
-        prefs(c).edit().remove(KEY).remove(DUE).remove(CALLER).remove(NUMBER).apply();
+        prefs(c).edit().remove(KEY).remove(DUE).remove(TOTAL).remove(CALLER).remove(NUMBER).apply();
     }
 
     private static void cancel(Context c, AlarmManager manager, String id) {
@@ -54,7 +68,6 @@ public final class Alarm extends BroadcastReceiver {
 
     static synchronized String arm(Context c, Protocol.Request request) {
         long tappedAt = request.at;
-        SharedPreferences p = prefs(c);
         AlarmManager manager = c.getSystemService(AlarmManager.class);
         String previous = prefs(c).getString(KEY, null);
         if (tappedAt == 0) {
@@ -64,6 +77,19 @@ public final class Alarm extends BroadcastReceiver {
         }
         long delay = Protocol.remaining(tappedAt, System.currentTimeMillis());
         if (delay < 0) return Protocol.CLOCK_ERROR;
+        return book(c, request, delay, Protocol.INTERVAL_MS);
+    }
+
+    /** Booking made on this phone with the saved caller and the chosen delay. */
+    static synchronized String armChosen(Context c) {
+        int delay = chosenDelay(c);
+        return book(c, new Protocol.Request(1, null, null), delay, delay);
+    }
+
+    private static String book(Context c, Protocol.Request request, long delay, long total) {
+        SharedPreferences p = prefs(c);
+        AlarmManager manager = c.getSystemService(AlarmManager.class);
+        String previous = p.getString(KEY, null);
         if (Session.active(c)) return Protocol.BUSY;
         if (request.name != null && !Protocol.validCaller(request.name,request.number)) return Protocol.INVALID;
         if (!Settings.canDrawOverlays(c) || !exact(c)) return "폰 권한 확인";
@@ -79,7 +105,7 @@ public final class Alarm extends BroadcastReceiver {
         }
         String name = request.name == null ? p.getString("name", Main.DEFAULT_NAME) : request.name;
         String number = request.name == null ? p.getString("number", "") : request.number;
-        p.edit().putString(KEY, next).putLong(DUE, due).putString(CALLER,name).putString(NUMBER,number).apply();
+        p.edit().putString(KEY, next).putLong(DUE, due).putLong(TOTAL, total).putString(CALLER,name).putString(NUMBER,number).apply();
         cancel(c, manager, previous);
         return Protocol.OK;
     }

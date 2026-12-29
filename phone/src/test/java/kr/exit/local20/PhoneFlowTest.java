@@ -76,7 +76,6 @@ public class PhoneFlowTest {
     @Test public void noPermissionsPreviewAnswerKeypadAndHangUpNeverDial() {
         PhoneFlowTest.<TextView>view(main, "name").setText("  예시  ");
         PhoneFlowTest.<TextView>view(main, "number").setText("1234");
-        press(main, "save");
         press(main, "preview");
         Incoming call = openCall();
         assertEquals("예시", PhoneFlowTest.<TextView>view(call, "caller").getText().toString());
@@ -146,12 +145,17 @@ public class PhoneFlowTest {
     }
 
     @Test @Config(qualifiers = "w320dp-h640dp-mdpi")
-    public void narrowScreenHasTextLabelsIconsAnd48DpTargets() {
+    public void narrowScreenHasTextLabelsAnd48DpTargets() {
         layout(main, 320, 640);
-        accessibleButtons(main, "save", "preview", "schedule", "cancel", "overlay", "exact");
-        assertNotNull(PhoneFlowTest.<Button>view(main, "preview").getCompoundDrawablesRelative()[0]);
-        assertFalse(view(main, "cancel").isEnabled());
-        assertEquals("취소할 예약 없음", view(main, "cancel").getStateDescription());
+        accessibleButtons(main, "delay20", "delay300", "caller-엄마", "caller-회사", "preview", "schedule", "overlay", "exact");
+        assertEquals("nothing to cancel yet", View.GONE, view(main, "cancel").getVisibility());
+        grant();
+        press(main, "schedule");
+        layout(main, 320, 640);
+        accessibleButtons(main, "cancel");
+        assertEquals(View.GONE, view(main, "schedule").getVisibility());
+        press(main, "cancel");
+        assertEquals(View.GONE, view(main, "cancel").getVisibility());
         press(main, "preview");
         Incoming call = openCall();
         layout(call, 320, 640);
@@ -214,7 +218,7 @@ public class PhoneFlowTest {
     }
 
     @Test public void permissionButtonsUseTextStatesAsWellAsVisualStyling() {
-        assertTrue(PhoneFlowTest.<Button>view(main, "overlay").getText().toString().contains("설정 열기"));
+        assertEquals("권한 필요", view(main, "overlay").getStateDescription());
         assertEquals("권한 필요", view(main, "exact").getStateDescription());
         press(main, "overlay");
         assertEquals(android.provider.Settings.ACTION_MANAGE_OVERLAY_PERMISSION,
@@ -224,7 +228,7 @@ public class PhoneFlowTest {
                 shadowOf(app).getNextStartedActivity().getAction());
         grant();
         main.onResume();
-        assertTrue(PhoneFlowTest.<Button>view(main, "overlay").getText().toString().contains("허용됨"));
+        assertEquals("허용됨", view(main, "overlay").getStateDescription());
         assertEquals("허용됨", view(main, "exact").getStateDescription());
     }
 
@@ -328,6 +332,57 @@ public class PhoneFlowTest {
         press(main, "preview");
         assertTrue(alarms.getScheduledAlarms().isEmpty());
         openCall();
+    }
+
+    @Test public void chosenDelayBooksThatLongAndWatchStaysAtTwenty() {
+        grant();
+        press(main, "delay300");
+        press(main, "schedule");
+        assertTrue(Alarm.remaining(app) > 299_000 && Alarm.remaining(app) <= 300_000);
+        assertTrue(PhoneFlowTest.<TextView>view(main, "clock").getText().toString().startsWith("5:00"));
+        Intent alarm = shadowOf(alarms.peekNextScheduledAlarm().operation).getSavedIntent();
+        waitSeconds(300);
+        new Alarm().onReceive(app, alarm);
+        openCall();
+        assertEquals(Protocol.OK, Alarm.arm(app, System.currentTimeMillis()));
+        assertTrue(Alarm.remaining(app) <= 20_000);
+        assertEquals(20_000, Alarm.total(app));
+        Alarm.prefs(app).edit().putInt("delayMs", 7).apply();
+        assertEquals(20_000, Alarm.chosenDelay(app));
+    }
+
+    @Test public void quickCallersKeepTheirOwnNumbers() {
+        TextView name = view(main, "name"), number = view(main, "number");
+        name.setText("박 대리"); number.setText("9999");
+        press(main, "caller-회사");
+        assertEquals("회사", name.getText().toString());
+        assertEquals("", number.getText().toString());
+        assertTrue(view(main, "caller-회사").isSelected());
+        number.setText("1234");
+        press(main, "caller-아빠");
+        assertEquals("", number.getText().toString());
+        assertFalse(view(main, "caller-회사").isSelected());
+        press(main, "caller-회사");
+        assertEquals("1234", number.getText().toString());
+        assertEquals("1234", Alarm.prefs(app).getString("number", null));
+    }
+
+    public static class TileProbe extends QuickTile {
+        int opened;
+        @Override void open() { opened++; } // the test runtime has no system Quick Settings panel
+    }
+
+    @Test public void quickTileBooksCancelsAndOpensAppWithoutPermission() {
+        TileProbe tile = Robolectric.buildService(TileProbe.class).create().get();
+        tile.onClick();
+        assertEquals(1, tile.opened);
+        assertTrue(alarms.getScheduledAlarms().isEmpty());
+        grant();
+        tile.onClick();
+        assertEquals(1, alarms.getScheduledAlarms().size());
+        tile.onClick();
+        assertTrue(alarms.getScheduledAlarms().isEmpty());
+        assertEquals(1, tile.opened);
     }
 
     @Test public void delayedDeliveryDoesNotRingOutOfContext() {
